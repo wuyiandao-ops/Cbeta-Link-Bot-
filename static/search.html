@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="utf-8">
+    <title>CBETA Studio</title>
+    <!-- 強制載入 v=3 樣式 -->
+    <link rel="stylesheet" href="/static/style.css?v=3">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="app-layout">
+        
+        <!-- ================= 右側：主要工作區 ================= -->
+        <main class="right-section" style="width: 100%; border-radius: 12px; border: 1px solid var(--border-color);">
+            
+            <!-- 搜尋與狀態列 -->
+            <header class="main-toolbar">
+                <input type="text" id="queryInput" placeholder="搜尋佛學關鍵字，例如：「一真法界」..." autofocus>
+                <div class="toolbar-right">
+                    <div id="status" class="status-indicator">系統就緒</div>
+                </div>
+            </header>
+
+            <!-- 歷史紀錄 -->
+            <div id="history-row" style="padding: 8px 20px; display: flex; gap: 10px; overflow-x: auto; background: var(--surface); border-bottom: 1px solid var(--border-color); align-items: center;">
+                <span style="color: var(--text-muted); font-size: 0.85rem; flex-shrink: 0;"><i class="fas fa-history"></i> 快速載入快取：</span>
+                <div id="history-buttons" style="display: flex; gap: 8px;">
+                    <span style="color: #666; font-size: 0.85rem;">載入中...</span>
+                </div>
+            </div>
+
+            <!-- 右半部：上半區 (三個搜尋結果) -->
+            <div class="right-top-half">
+                
+                <!-- 三個燈 (選擇區) -->
+                <div class="lights-row">
+                    <label class="mac-toggle">
+                        <input type="checkbox" id="cb_bot" checked>
+                        <div class="toggle-ui"></div>
+                        <span>1) Cbeta語意搜尋機器人</span>
+                    </label>
+                    <label class="mac-toggle">
+                        <input type="checkbox" id="cb_api" checked>
+                        <div class="toggle-ui"></div>
+                        <span>2) Cbeta-API書目檢索</span>
+                    </label>
+                    <label class="mac-toggle">
+                        <input type="checkbox" id="cb_local" checked>
+                        <div class="toggle-ui"></div>
+                        <span>3) CBETA全文檢索</span>
+                    </label>
+                </div>
+
+                <!-- 三等份結果顯示區 -->
+                <div class="sources-row">
+                    <!-- 第 1 份 -->
+                    <div class="source-col">
+                        <div class="col-header"><span class="dot bot-dot"></span> Cbeta語意搜尋機器人</div>
+                        <div class="loading-wrap" id="loading_bot"><div class="spinner"></div></div>
+                        <div class="col-body scrollable" id="result_bot">（等待搜尋...）</div>
+                    </div>
+                    <!-- 第 2 份 -->
+                    <div class="source-col">
+                        <div class="col-header"><span class="dot api-dot"></span> Cbeta-API書目檢索</div>
+                        <div class="loading-wrap" id="loading_api"><div class="spinner"></div></div>
+                        <div class="col-body scrollable" id="result_api">（等待搜尋...）</div>
+                    </div>
+                    <!-- 第 3 份 -->
+                    <div class="source-col">
+                        <div class="col-header"><span class="dot local-dot"></span> CBETA全文檢索</div>
+                        <div class="loading-wrap" id="loading_local"><div class="spinner"></div></div>
+                        <div class="col-body scrollable" id="result_local">（等待搜尋...）</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右半部：下半區 (總合導讀) -->
+            <div class="right-bottom-half">
+                <div class="synthesis-header">
+                    <h2>✨ AI 總合導讀與朗讀區</h2>
+                    <div class="loading-wrap" id="loading_synthesis"><div class="spinner"></div>分析中...</div>
+                </div>
+                <div class="synthesis-body scrollable markdown-body" id="result_synthesis">
+                    <div class="empty-state">
+                        <h3>歡迎使用 CBETA 多大腦引擎</h3>
+                        <p>請在上方輸入您想了解的佛學名詞，上方三個區塊將各自展開搜尋，完成後本區會為您整理 300 字精華並自動語音朗讀。</p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <button id="markTooltipBtn">📌 標記重點</button>
+
+    <script src="/static/app.js?v=5"></script>
+</body>
+</html>
